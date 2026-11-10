@@ -35,9 +35,9 @@ print('1. imports OK (no detector side effect)')
 print('   NORM_PRESET={} mean={} std={}'.format(config.NORM_PRESET, config.NORM_MEAN, config.NORM_STD))
 print('   config.num_classes={} emb_size={}'.format(config.num_classes, config.emb_size))
 
-model = MobileFaceNet()
+model = MobileFaceNet().to(config.device)
 n_params = sum(p.numel() for p in model.parameters())
-x = torch.randn(2, 3, 112, 112)
+x = torch.randn(2, 3, 112, 112, device=config.device)
 model.eval()  # compare in eval mode: train-mode BN uses batch statistics,
 # so a train-mode reference can never match a reloaded eval-mode model
 with torch.no_grad():
@@ -45,18 +45,19 @@ with torch.no_grad():
 print('2. forward OK: {} -> {}, params={:,}'.format(tuple(x.shape), tuple(emb.shape), n_params))
 assert emb.shape == (2, 128)
 
-# ArcMarginModel reads num_classes/emb_size from config (85742 x 128) --
-# allocate it like train.py does.
+# ArcMarginModel reads num_classes/emb_size from config; use the highest
+# valid label for the configured MS1MV3 class count.
 class _A:  # minimal stand-in for argparse args used by ArcMarginModel
     easy_margin = False
     margin_m = 0.5
     margin_s = 64.0
 
-metric_fc = ArcMarginModel(_A())
-labels = torch.tensor([0, 85741])  # max valid label for faces_emore
+metric_fc = ArcMarginModel(_A()).to(config.device)
+labels = torch.tensor([0, config.num_classes - 1], device=config.device)
 with torch.no_grad():
     logits = metric_fc(emb, labels)
-print('3. ArcMargin OK: logits {}, label 85741 accepted'.format(tuple(logits.shape)))
+print('3. ArcMargin OK: logits {}, label {} accepted'.format(
+    tuple(logits.shape), config.num_classes - 1))
 assert logits.shape == (2, config.num_classes)
 
 # Checkpoint round-trip (new format), mimicking train.py resume.
@@ -66,13 +67,13 @@ ckpt = load_checkpoint_file('BEST_checkpoint.tar')
 assert 'model_state' in ckpt and 'optimizer_state' in ckpt
 m2 = load_model_from_checkpoint('BEST_checkpoint.tar', torch.device('cpu'))
 with torch.no_grad():
-    emb2 = m2(x)
-print('4. checkpoint round-trip OK, max |emb-emb2| = {:.2e}'.format((emb - emb2).abs().max().item()))
+    emb2 = m2(x.cpu())
+print('4. checkpoint round-trip OK, max |emb-emb2| = {:.2e}'.format((emb.cpu() - emb2).abs().max().item()))
 
 # ONNX export + op inventory
 out = 'smoke_mobilefacenet.onnx'
 with torch.no_grad():
-    torch.onnx.export(model.eval(), torch.randn(1, 3, 112, 112), out,
+    torch.onnx.export(model.cpu().eval(), torch.randn(1, 3, 112, 112), out,
                       input_names=['input'], output_names=['embedding'],
                       opset_version=11, dynamo=False)
 import onnx

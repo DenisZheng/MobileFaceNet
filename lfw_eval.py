@@ -18,7 +18,38 @@ from facenet_utils import align_face, get_central_face_attributes, get_all_face_
 
 angles_file = 'data/angles.txt'
 lfw_pickle = 'data/lfw_funneled.pkl'
+lfw_extracted_dir = 'data/lfw_extracted'
 transformer = data_transforms['val']
+
+
+def get_pre_aligned_pairs():
+    """Read 3,000 positive and 3,000 negative pairs from extracted LFW bins."""
+    pairs = []
+    for kind, label in (('same', '1'), ('diff', '0')):
+        folder = os.path.join(lfw_extracted_dir, kind)
+        if not os.path.isdir(folder):
+            raise FileNotFoundError('missing pre-aligned LFW directory: {}'.format(folder))
+        grouped = {}
+        for filename in os.listdir(folder):
+            if not filename.lower().endswith('.jpg'):
+                continue
+            try:
+                stem, side = os.path.splitext(filename)[0].rsplit('_', 1)
+            except ValueError:
+                raise ValueError('unexpected pre-aligned LFW filename: {}'.format(filename))
+            if side not in ('1', '2'):
+                raise ValueError('unexpected pre-aligned LFW pair suffix: {}'.format(filename))
+            pair = grouped.setdefault(stem, {})
+            if side in pair:
+                raise ValueError('duplicate pre-aligned LFW pair side: {}'.format(filename))
+            pair[side] = os.path.join(folder, filename)
+        if len(grouped) != 3000 or any(set(pair) != {'1', '2'} for pair in grouped.values()):
+            raise ValueError('{} must contain 3,000 complete pairs'.format(folder))
+        for stem in sorted(grouped):
+            pairs.append((grouped[stem]['1'], grouped[stem]['2'], label))
+    if len(pairs) != 6000:
+        raise ValueError('expected 6,000 pre-aligned LFW pairs, got {}'.format(len(pairs)))
+    return pairs
 
 
 def extract(filename):
@@ -83,17 +114,27 @@ def transform(img, flip=False):
     return img
 
 
-def get_feature(model, samples, file):
+def feature_from_image(model, img):
     imgs = torch.zeros([2, 3, 112, 112], dtype=torch.float, device=device)
-    img = get_image(samples, file)
     imgs[0] = transform(img.copy(), False)
     imgs[1] = transform(img.copy(), True)
     with torch.no_grad():
         output = model(imgs)
-    feature_0 = output[0].cpu().numpy()
-    feature_1 = output[1].cpu().numpy()
-    feature = feature_0 + feature_1
+    feature = output[0].cpu().numpy() + output[1].cpu().numpy()
     return feature / np.linalg.norm(feature)
+
+
+def get_feature(model, samples, file):
+    return feature_from_image(model, get_image(samples, file))
+
+
+def get_feature_pre_aligned(model, filename):
+    img = cv.imread(filename)
+    if img is None:
+        raise FileNotFoundError('cannot read pre-aligned LFW image: {}'.format(filename))
+    if img.shape[:2] != (112, 112):
+        raise ValueError('expected 112x112 pre-aligned LFW image: {} {}'.format(filename, img.shape))
+    return feature_from_image(model, img)
 
 
 def evaluate(model):
@@ -131,6 +172,26 @@ def evaluate(model):
     print('elapsed: {} ms'.format(elapsed / (6000 * 2) * 1000))
 
     with open('data/angles.txt', 'w') as file:
+        file.writelines(angles)
+
+
+def evaluate_pre_aligned(model):
+    model.eval()
+    pairs = get_pre_aligned_pairs()
+    angles = []
+    elapsed = 0
+
+    for file0, file1, is_same in tqdm(pairs):
+        start = time.time()
+        x0 = get_feature_pre_aligned(model, file0)
+        x1 = get_feature_pre_aligned(model, file1)
+        elapsed += time.time() - start
+        cosine = np.clip(np.dot(x0, x1), -1.0, 1.0)
+        theta = math.degrees(math.acos(cosine))
+        angles.append('{} {}\n'.format(theta, is_same))
+
+    print('elapsed: {} ms'.format(elapsed / (len(pairs) * 2) * 1000))
+    with open(angles_file, 'w') as file:
         file.writelines(angles)
 
 
@@ -197,7 +258,7 @@ def accuracy(threshold):
             if angle <= threshold:
                 wrong += 1
 
-    accuracy = 1 - wrong / 6000
+    accuracy = 1 - wrong / len(lines)
     return accuracy
 
 
@@ -312,24 +373,29 @@ def get_threshold():
 
 
 def lfw_test(model):
-    filename = 'data/lfw-funneled.tgz'
-    if not os.path.isdir('data/lfw_funneled'):
-        print('Extracting {}...'.format(filename))
-        extract(filename)
-
-    # Detection/alignment of all 13,233 LFW images only needs to happen
-    # once; upstream had this guard commented out, so every epoch of
-    # training re-ran RetinaFace over the whole LFW set.
-    if not os.path.isfile(lfw_pickle):
-        print('Processing {}...'.format(lfw_pickle))
-        process()
+    if os.path.isdir(lfw_extracted_dir):
+        print('Using pre-aligned LFW pairs from {}'.format(lfw_extracted_dir))
+        evaluate_pre_aligned(model)
     else:
-        print('Using cached {}'.format(lfw_pickle))
+        filename = 'data/lfw-funneled.tgz'
+        if not os.path.isdir('data/lfw_funneled'):
+            print('Extracting {}...'.format(filename))
+            extract(filename)
 
-    print('Evaluating {}...'.format(angles_file))
-    evaluate(model)
+        # Detection/alignment of all 13,233 LFW images only needs to happen
+        # once; upstream had this guard commented out, so every epoch of
+        # training re-ran RetinaFace over the whole LFW set.
+        if not os.path.isfile(lfw_pickle):
+            print('Processing {}...'.format(lfw_pickle))
+            process()
+        else:
+            print('Using cached {}'.format(lfw_pickle))
+
+        print('Evaluating {}...'.format(angles_file))
+        evaluate(model)
 
     print('Calculating threshold...')
+
     # threshold = 70.36
     thres = get_threshold()
     print('Calculating accuracy...')

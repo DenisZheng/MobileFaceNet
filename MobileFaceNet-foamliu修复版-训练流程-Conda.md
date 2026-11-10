@@ -1,10 +1,12 @@
 # MobileFaceNet（foamliu 修复版）训练流程 · Conda 版（RTX 4080 / i5-13600K / 16GB RAM）
 
-本文档与《MobileFaceNet-foamliu修复版-训练流程.md》（venv / Docker 版）的关系先说清：
+> 本文保留 Conda / faces_emore / RTX 4080 参考方案，不是本次实机环境。当前 `config.py` 使用 MS1MV3（93,431 类、5,179,510 张），GTX 1060 独立 Docker 主线已完成 50 轮；采用本文数据路径前必须同步调整配置。实际结果与模型许可见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)和 [weights/README.md](weights/README.md)。
+
+本文与主流程的关系：
 
 ```text
-代码、数据、配置、训练与评估口径：两份文档完全一致，不要混着各取一半。
-区别只有环境层（第二节、第三节）：那边是 venv / Docker，这边是 Conda。
+源码共用，但本文的 faces_emore / LFW funneled 参考配置不同于当前 MS1MV3 / 预对齐 LFW 实机主线。
+环境层也不同：本文使用 Conda；当前主线使用独立 Docker。不要混用数据、配置和实测结论。
 同一台机器上两套环境可以并存，但同一次训练不要中途换环境；
 checkpoint 可以跨环境续训，续训时在日志里注明换了环境。
 ```
@@ -13,14 +15,14 @@ checkpoint 可以跨环境续训，续训时在日志里注明换了环境。
 
 ```text
 代码基线：foamliu/MobileFaceNet master a6cc903 + 本仓库修复版（见 PATCH_NOTES.md，共 21 项修复）
-不用：InsightFace arcface_torch / train_v2.py / MS1M-RetinaFace(MS1MV3) / 512 维 mbf
+不用：InsightFace arcface_torch / train_v2.py / 512 维 mbf；下方数据参数仅为 faces_emore 参考值
 训练集：MS1M-ArcFace（faces_emore），85,742 人 / 5,822,653 张
 测试集：LFW funneled 版（6,000 对）
 模型：MobileFaceNet 128 维，999,936 参数
 最终目标：ONNX（opset 11）→ ESP-PPQ 量化 → .espdl
 ```
 
-## 1. 当前硬件
+## 1. 原 RTX 4080 硬件参考（非本次 GTX 1060 实机）
 
 ```text
 CPU:
@@ -51,7 +53,7 @@ Python：3.11（全部依赖的 wheel 都齐；3.13+ 个别包滞后，不要抢
 PyTorch：2.x（CUDA 构建），其余依赖见仓库 environment.yml
 ```
 
-修复版已在 PyTorch 2.14.1+cpu 上通过仓库自带 `smoke_test.py` 的全部检查（前向、ArcFace 头、checkpoint 往返、ONNX 导出、无 mxnet 的 RecordIO 读取）。GPU 训练环境以第三节的分层验证为准。
+仓库已有 CPU `smoke_test.py` 通过记录（前向、ArcFace 头、checkpoint 往返、ONNX 导出、无 mxnet 的 RecordIO 读取），历史 torch 精确版本待原始日志核实，统一说明见 [PATCH_NOTES.md](PATCH_NOTES.md) 的“验证结果”。这不是已验证的版本锁；GPU 训练环境以第三节的分层验证为准。
 
 ---
 

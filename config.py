@@ -36,14 +36,15 @@ print_freq = 100  # print training/validation stats  every __ batches
 checkpoint = None  # path to checkpoint, None if none
 
 # Data parameters
-# faces_emore (refined MS-Celeb-1M, "emore") full set -- author's final values.
-# NOTE: upstream master had num_classes=2964 / num_samples=200000 here, left
-# over from a contributor who trained on only the first 200k images. Those
-# numbers match no published dataset and silently truncate training.
-num_classes = 85742
-num_samples = 5822653
+# MS1MV3 / MS1M-RetinaFace-t1: 93,431 identities and 5,179,510
+# aligned 112x112 images. The RecordIO contains additional non-image
+# records near the end; pre_process.py counts decoded images and stops after
+# this expected sample count.
+dataset_name = 'ms1m-retinaface-t1'
+num_classes = 93431
+num_samples = 5179510
 DATA_DIR = 'data'
-faces_ms1m_folder = 'data/faces_emore'
+faces_ms1m_folder = 'data/ms1m-retinaface-t1'
 path_imgidx = os.path.join(faces_ms1m_folder, 'train.idx')
 path_imgrec = os.path.join(faces_ms1m_folder, 'train.rec')
 IMG_DIR = 'data/images'

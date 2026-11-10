@@ -27,10 +27,12 @@
 
 - `custom_*.py` + `custom_config.py`：贡献者的 21 类小数据集实验子系统，自成一套，
   核心训练链已不再依赖它。留着不碍事，别拿它当主线。
-- `weights/` 里的 `.pt/.onnx`：贡献者自己的权重，来源不明，不要当精度基线。
+- 上游贡献者的未知来源 `.pt/.onnx` 不作为基线。本仓库当前 `weights/` 分发的是本次 MS1MV3 自训练模型，来源和非商业研究限制见该目录说明。
 - Release v1.0 的权重是 512d 的另一套结构，与本代码（128d）不兼容，不要混用。
 
-## 验证结果（CPU, torch 2.14.1+cpu, `smoke_test.py`）
+## 验证结果（CPU，`smoke_test.py`）
+
+以下为既有工程验证记录。2026-10-21 文档核查发现，接手记录和训练文档对历史 torch 版本的记载不一致，原始命令输出尚未补齐，因此统一标为**历史 torch 精确版本待核实**。这组结果不构成已验证的版本锁；补证时记录代码 commit、Python/torch/torchvision/ONNX 版本、命令和退出码。训练流程引用本节；下方历史 CPU 结果不代表本次 GPU 训练。2026-11-10 已补齐 GTX1060 / MS1MV3 完整 50 轮、最终与最佳 checkpoint、ONNX checker 和 CPU / T600 GPU 数值对照记录，见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)。标准独立复评与 ESP 部署仍待执行。
 
 - 核心模块全部可 import，且 import 不再触发检测器实例化
 - 前向：[2,3,112,112] → [2,128]；参数量 **999,936**（与论文 0.99M 一致）
@@ -42,9 +44,7 @@
 - 无 mxnet 的 RecordIO fallback：自造 3 条记录的 .rec/.idx，标签全部正确读回
 - `export.py` / `export_onnx.py` 端到端跑通（mobilefacenet.pt 4.0MB）
 
-未验证：在真实 GPU + 完整 faces_emore 上跑通一个 epoch 并复现 LFW 99.48%——
-需要在你的机器上做（沙盒无 GPU、无数据集）。建议第一步先用作者发布的预训练
-权重 + `NORM_PRESET='imagenet'` 跑 `lfw_eval.py` 验基线，再切回 `'esp'` 从头训。
+历史 faces_emore / 上游 LFW 99.48% 复现仍未执行。当前实机使用 **MS1MV3**，50 轮已完成，训练期 LFW 为 99.3833%（同样本选阈值，非标准 10 折）；不能把两个数据和评估口径混为同一复现结果。
 
 ## 使用
 

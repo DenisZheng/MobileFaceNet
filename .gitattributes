@@ -1,0 +1,6 @@
+# 文档、源码和交付记录固定 LF；模型按二进制保存。
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.pt binary
+*.onnx binary

@@ -1,0 +1,306 @@
+{
+  "protocol": "pre-aligned LFW 6000 pairs, threshold fitted and accuracy measured on the same pairs; not 10-fold CV",
+  "run_id": "mobilefacenet-ms1mv3-b64-e50-20261023",
+  "epochs": [
+    {
+      "epoch_index": 0,
+      "lfw_percent": 97.28333333333333,
+      "threshold_degrees": 67.56957083633763,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 1,
+      "lfw_percent": 97.88333333333334,
+      "threshold_degrees": 71.61653191107611,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 2,
+      "lfw_percent": 98.18333333333334,
+      "threshold_degrees": 71.02883019629517,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 3,
+      "lfw_percent": 98.28333333333333,
+      "threshold_degrees": 71.38927345485997,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 4,
+      "lfw_percent": 98.51666666666667,
+      "threshold_degrees": 71.22520838967623,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 5,
+      "lfw_percent": 98.4,
+      "threshold_degrees": 73.37954534850573,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 6,
+      "lfw_percent": 98.41666666666666,
+      "threshold_degrees": 72.81183931981265,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 7,
+      "lfw_percent": 98.58333333333333,
+      "threshold_degrees": 72.84546567990543,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 8,
+      "lfw_percent": 98.55000000000001,
+      "threshold_degrees": 72.30474919439412,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 9,
+      "lfw_percent": 98.63333333333333,
+      "threshold_degrees": 72.03323321811781,
+      "learning_rate": 0.1
+    },
+    {
+      "epoch_index": 10,
+      "lfw_percent": 99.15,
+      "threshold_degrees": 73.36508210565648,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 11,
+      "lfw_percent": 99.11666666666666,
+      "threshold_degrees": 74.32023762866518,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 12,
+      "lfw_percent": 99.08333333333333,
+      "threshold_degrees": 72.55999992017396,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 13,
+      "lfw_percent": 99.23333333333333,
+      "threshold_degrees": 73.45384566173863,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 14,
+      "lfw_percent": 99.16666666666667,
+      "threshold_degrees": 73.50342562731086,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 15,
+      "lfw_percent": 99.2,
+      "threshold_degrees": 73.42679991264329,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 16,
+      "lfw_percent": 99.16666666666667,
+      "threshold_degrees": 73.41927801828673,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 17,
+      "lfw_percent": 99.16666666666667,
+      "threshold_degrees": 72.98597648881989,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 18,
+      "lfw_percent": 99.2,
+      "threshold_degrees": 74.55938147927425,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 19,
+      "lfw_percent": 99.3,
+      "threshold_degrees": 74.2288227580409,
+      "learning_rate": 0.010000000000000002
+    },
+    {
+      "epoch_index": 20,
+      "lfw_percent": 99.26666666666667,
+      "threshold_degrees": 74.18875236488094,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 21,
+      "lfw_percent": 99.26666666666667,
+      "threshold_degrees": 75.03683574748322,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 22,
+      "lfw_percent": 99.28333333333333,
+      "threshold_degrees": 75.32120358488446,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 23,
+      "lfw_percent": 99.3,
+      "threshold_degrees": 75.08713053707898,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 24,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 75.04507380851202,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 25,
+      "lfw_percent": 99.31666666666666,
+      "threshold_degrees": 73.65139015494198,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 26,
+      "lfw_percent": 99.31666666666666,
+      "threshold_degrees": 74.43003321434846,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 27,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 75.08449052569712,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 28,
+      "lfw_percent": 99.31666666666666,
+      "threshold_degrees": 73.75850442366568,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 29,
+      "lfw_percent": 99.3,
+      "threshold_degrees": 73.3460087737939,
+      "learning_rate": 0.0010000000000000002
+    },
+    {
+      "epoch_index": 30,
+      "lfw_percent": 99.3,
+      "threshold_degrees": 75.20282459767486,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 31,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 73.50304452438148,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 32,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 73.32260204854123,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 33,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 74.19332037483109,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 34,
+      "lfw_percent": 99.36666666666667,
+      "threshold_degrees": 73.45130549664336,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 35,
+      "lfw_percent": 99.36666666666667,
+      "threshold_degrees": 74.59671041280484,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 36,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 73.7823281131754,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 37,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 74.21896604482848,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 38,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 74.00405523426898,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 39,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 74.0180912572749,
+      "learning_rate": 0.00010000000000000003
+    },
+    {
+      "epoch_index": 40,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 73.82753469817447,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 41,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 74.14915507113024,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 42,
+      "lfw_percent": 99.31666666666666,
+      "threshold_degrees": 74.15076147728278,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 43,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 73.95042434882784,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 44,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 73.64055627033477,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 45,
+      "lfw_percent": 99.35000000000001,
+      "threshold_degrees": 74.06961928783223,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 46,
+      "lfw_percent": 99.33333333333333,
+      "threshold_degrees": 73.61603366502524,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 47,
+      "lfw_percent": 99.31666666666666,
+      "threshold_degrees": 74.45802591125852,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 48,
+      "lfw_percent": 99.38333333333334,
+      "threshold_degrees": 73.94534796083965,
+      "learning_rate": 1.0000000000000004e-05
+    },
+    {
+      "epoch_index": 49,
+      "lfw_percent": 99.38333333333334,
+      "threshold_degrees": 73.81768131345474,
+      "learning_rate": 1.0000000000000004e-05
+    }
+  ]
+}

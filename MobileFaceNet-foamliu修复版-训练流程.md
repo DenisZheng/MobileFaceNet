@@ -1,17 +1,28 @@
-# MobileFaceNet（foamliu 修复版）构建、验证与训练流程（RTX 4080 / i5-13600K / 16GB RAM）
+# MobileFaceNet（foamliu 修复版）构建、验证与训练流程（GTX 1060 6GB / 15GiB RAM；原 RTX 4080 方案保留）
 
 本流程与附件《MobileFaceNet-ArcFace 构建、验证与训练流程》的区别先说清：
 
 ```text
 代码基线：foamliu/MobileFaceNet master a6cc903 + 本仓库修复版（见 PATCH_NOTES.md，共 21 项修复）
-不用：InsightFace arcface_torch / train_v2.py / MS1M-RetinaFace(MS1MV3) / 512 维 mbf
-训练集：MS1M-ArcFace（faces_emore），85,742 人 / 5,822,653 张
-测试集：LFW funneled 版（6,000 对）
+不用：InsightFace arcface_torch / train_v2.py / 512 维 mbf
+训练集（2026-10-23 GTX 1060 实机主线）：MS1M-RetinaFace-t1（MS1MV3），93,431 人 / 5,179,510 张
+原始参考集：MS1M-ArcFace（faces_emore），85,742 人 / 5,822,653 张；本次不使用
+测试集（当前实机）：LFW `.bin` 展开的预对齐图片，6,000 对
 模型：MobileFaceNet 128 维，999,936 参数
 最终目标：ONNX（opset 11）→ ESP-PPQ 量化 → .espdl
 ```
 
-## 1. 当前硬件
+> 当前实机覆盖说明：本次使用 MS1MV3 和 GTX 1060，不执行本文后续针对 `faces_emore` 的下载步骤；以 `config.py`、[实机记录](20261023-GTX1060-MS1MV3实机记录.md)和专用 Dockerfile 为准。`lfw_extracted/same` 与 `diff` 已预先对齐，评估器会自动重建 6,000 对。
+
+## 0. 本次训练交付状态（2026-11-10 本地核验）
+
+GTX 1060 / MS1MV3 主线已正常完成 **50 epoch / 4,046,500 次更新**，batch64、FP32、4 workers，退出码 0。最佳与最终训练期 LFW 均为 **99.3833%**；当前是预对齐 6,000 对上的同样本选阈值评估，**不是标准 10 折复评**。
+
+推理模型、校验值和输入契约见 [weights/README.md](weights/README.md)，完整记录见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)。ONNX checker 与 CPU / T600 GPU 数值对照通过；独立精度、ESP-PPQ 和 ESP-DL 验收仍待执行。MS1MV3 训练模型仅限非商业研究，见 [MODEL_USAGE.md](weights/MODEL_USAGE.md)。
+
+后续 faces_emore / RTX 4080 下载、环境和启动命令是保留的参考方案，不是本次执行记录；不要在已有 MS1MV3 配置上交叉执行。
+
+## 1. 原 RTX 4080 硬件参考（非本次 GTX 1060 实机）
 
 ```text
 CPU:
@@ -41,7 +52,7 @@ PyTorch 2.x（CUDA 12.x 构建）
 其余依赖见仓库 requirements.txt
 ```
 
-修复版已在 PyTorch 2.14.1+cpu 上通过仓库自带 `smoke_test.py` 的全部检查（前向、ArcFace 头、checkpoint 往返、ONNX 导出、无 mxnet 的 RecordIO 读取）。GPU 训练环境以第二节的分层验证为准。
+仓库已有 CPU `smoke_test.py` 通过记录（前向、ArcFace 头、checkpoint 往返、ONNX 导出、无 mxnet 的 RecordIO 读取），历史 torch 精确版本待原始日志核实，统一说明见 [PATCH_NOTES.md](PATCH_NOTES.md) 的“验证结果”。这不是已验证的版本锁；GPU 训练环境以第二节的分层验证为准。
 
 ---
 

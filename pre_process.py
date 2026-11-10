@@ -6,22 +6,13 @@ import cv2 as cv
 import numpy as np
 from tqdm import tqdm
 
-from config import path_imgidx, path_imgrec, IMG_DIR, pickle_file, num_samples
+from config import path_imgidx, path_imgrec, IMG_DIR, pickle_file, num_samples, num_classes, dataset_name
 from facenet_utils import ensure_folder
 
 # ---------------------------------------------------------------------------
-# Reads faces_emore train.rec/train.idx and unpacks it into IMG_DIR +
-# pickle_file for data_gen.ArcFaceDataset.
-#
-# Upstream master hardcoded range(200000) here (the same contributor
-# subset run that left num_samples=200000 in config.py). Restored to
-# config.num_samples, i.e. the full dataset; the loop stops cleanly at
-# the end of the record file either way.
-#
-# mxnet is used when importable, but it is effectively unmaintained and
-# has no wheels for recent Python versions, so a small built-in RecordIO
-# reader is provided as fallback (same on-disk format: magic 0xced7230a,
-# '<IfQQ' header, JPEG payload).
+# Reads an MS1MV3 / MS1M-RetinaFace-t1 RecordIO into IMG_DIR + pickle_file.
+# The index includes extra non-image records near the end, so the fallback
+# reader keeps scanning until num_samples valid JPEG records are decoded.
 # ---------------------------------------------------------------------------
 
 _REC_MAGIC = 0xced7230a
@@ -33,14 +24,21 @@ def _iter_records_mxnet():
     from mxnet import recordio
     import mxnet as mx
     imgrec = recordio.MXIndexedRecordIO(path_imgidx, path_imgrec, 'r')
-    for i in range(num_samples):
-        try:
-            header, s = recordio.unpack(imgrec.read_idx(i + 1))
-        except Exception:
+    with open(path_imgidx, 'r', encoding='utf-8') as f:
+        keys = sorted(int(line.split('\t', 1)[0]) for line in f if line.strip())
+    valid_samples = 0
+    for key in keys:
+        if valid_samples >= num_samples:
             break
-        img = mx.image.imdecode(s).asnumpy()          # RGB
-        img = cv.cvtColor(img, cv.COLOR_RGB2BGR)      # -> BGR for imwrite
-        yield int(header.label), img
+        try:
+            header, s = recordio.unpack(imgrec.read_idx(key))
+            img = mx.image.imdecode(s).asnumpy()
+        except Exception:
+            continue
+        label = int(np.asarray(header.label).reshape(-1)[0])
+        img = cv.cvtColor(img, cv.COLOR_RGB2BGR)  # -> BGR for imwrite
+        yield label, img
+        valid_samples += 1
 
 
 def _read_record_at(rec_file, start, end):
@@ -73,15 +71,12 @@ def _iter_records_fallback():
     index.sort(key=lambda kv: kv[1])
     positions = dict(index)
     keys = [k for k, _ in index]
+    valid_samples = 0
     with open(path_imgrec, 'rb') as rec_file:
         rec_file.seek(0, os.SEEK_END)
         file_size = rec_file.tell()
         for n, key in enumerate(keys):
-            if n == 0:
-                continue  # record 0 holds dataset meta, not an image
-            # n == record key for image records (key 0 is the meta record), so
-            # images are keys 1..num_samples -- same range as the mxnet path.
-            if n > num_samples:
+            if valid_samples >= num_samples:
                 break
             start = positions[key]
             end = positions[keys[n + 1]] if n + 1 < len(keys) else file_size
@@ -98,6 +93,7 @@ def _iter_records_fallback():
             except Exception:
                 continue
             yield int(label), img
+            valid_samples += 1
 
 
 def iter_records():
@@ -120,15 +116,20 @@ if __name__ == "__main__":
         class_ids.add(label)
         filename = '{}.jpg'.format(i)
         samples.append({'img': filename, 'label': label})
-        cv.imwrite(os.path.join(IMG_DIR, filename), img)
-
-    with open(pickle_file, 'wb') as file:
-        pickle.dump(samples, file)
+        if not cv.imwrite(os.path.join(IMG_DIR, filename), img):
+            raise IOError('failed to write decoded image: {}'.format(filename))
 
     print('num_samples: ' + str(len(samples)))
     print('num_classes: ' + str(len(class_ids)))
-    if class_ids:
-        print('max label: ' + str(max(class_ids)))
-    if len(class_ids) != 85742:
-        print('WARNING: expected 85742 classes for faces_emore; '
-              'config.num_classes must match this number before training.')
+    if len(samples) != num_samples:
+        raise ValueError('expected {} decoded samples for {}; got {}'.format(
+            num_samples, dataset_name, len(samples)))
+    if len(class_ids) != num_classes:
+        raise ValueError('expected {} classes for {}; got {}'.format(
+            num_classes, dataset_name, len(class_ids)))
+    if min(class_ids) != 0 or max(class_ids) != num_classes - 1:
+        raise ValueError('{} labels must span 0..{}; got {}..{}'.format(
+            dataset_name, num_classes - 1, min(class_ids), max(class_ids)))
+
+    with open(pickle_file, 'wb') as file:
+        pickle.dump(samples, file)

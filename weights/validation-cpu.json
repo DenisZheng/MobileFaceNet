@@ -1,0 +1,91 @@
+{
+  "python": "3.10.7",
+  "torch": "2.5.1+cpu",
+  "torch_cuda": null,
+  "device": "cpu",
+  "gpu": null,
+  "onnx": "1.17.0",
+  "onnxruntime": "1.20.1",
+  "ort_provider": "CPUExecutionProvider",
+  "parameters": 999936,
+  "seed": 20261110,
+  "input_protocol": "8 组模拟 RGB uint8 输入，经 (x / 255 - 0.5) / 0.5 归一化；不是精度评估",
+  "rtol": 0.001,
+  "atol": 0.0001,
+  "artifacts": {
+    "weights/mobilefacenet.pt": "d58b6c934c91733c06b43b63d568b259305049ccb00df988a88f87bf5f1cff3e",
+    "weights/mobilefacenet.onnx": "37d73031bc4a6ed0dfc280bde0adc4619c4ef56d45b6d7057168f0df43536fdf",
+    "weights/mobilefacenet_scripted.pt": "0f395fafc7b24100b50af26298f0d0e185a49eca3b73a52af02ff662942248d2"
+  },
+  "checkpoint": {
+    "sha256": "bc1c6193e29967931730cb0b1420e354ca9b2f88b5da3c08ac4067ab34aabc66",
+    "epoch_index": 48,
+    "historical_best_acc": 0.9938333333333333,
+    "backbone_equal": true
+  },
+  "onnx_checker": "passed",
+  "onnx_ops": [
+    "Add",
+    "Clip",
+    "Constant",
+    "Conv",
+    "Relu",
+    "Reshape"
+  ],
+  "onnx_opset": {
+    "": 11
+  },
+  "cases": [
+    {
+      "index": 0,
+      "max_abs_diff": 3.695487976074219e-05,
+      "cosine_similarity": 0.9999999998760781,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 1,
+      "max_abs_diff": 5.02467155456543e-05,
+      "cosine_similarity": 0.9999999998399903,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 2,
+      "max_abs_diff": 3.731250762939453e-05,
+      "cosine_similarity": 0.9999999998573766,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 3,
+      "max_abs_diff": 4.056096076965332e-05,
+      "cosine_similarity": 0.9999999998166166,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 4,
+      "max_abs_diff": 5.1409006118774414e-05,
+      "cosine_similarity": 0.999999999837999,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 5,
+      "max_abs_diff": 3.635883331298828e-05,
+      "cosine_similarity": 0.9999999998823521,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 6,
+      "max_abs_diff": 6.198883056640625e-05,
+      "cosine_similarity": 0.9999999997442397,
+      "scripted_max_abs_diff": 0.0
+    },
+    {
+      "index": 7,
+      "max_abs_diff": 4.3272972106933594e-05,
+      "cosine_similarity": 0.9999999998703699,
+      "scripted_max_abs_diff": 0.0
+    }
+  ],
+  "max_abs_diff": 6.198883056640625e-05,
+  "scripted_max_abs_diff": 0.0,
+  "status": "passed"
+}

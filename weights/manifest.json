@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "run_id": "mobilefacenet-ms1mv3-b64-e50-20261023",
+  "delivery_date_local": "2026-11-10",
+  "model": {
+    "architecture": "foamliu MobileFaceNet repaired fork",
+    "embedding_size": 128,
+    "parameters": 999936,
+    "input_name": "input",
+    "input_shape": [
+      1,
+      3,
+      112,
+      112
+    ],
+    "input_dtype": "float32",
+    "input_color": "RGB",
+    "normalization": "(pixel - 127.5) / 127.5",
+    "output_name": "embedding",
+    "output_shape": [
+      1,
+      128
+    ],
+    "output_l2_normalized": false,
+    "onnx_opset": 11
+  },
+  "training": {
+    "dataset": "MS1MV3 / MS1M-RetinaFace-t1",
+    "num_images": 5179510,
+    "num_classes": 93431,
+    "gpu": "GTX 1060 6GB",
+    "precision": "FP32",
+    "batch_size": 64,
+    "num_workers": 4,
+    "epochs_completed": 50,
+    "steps_per_epoch": 80930,
+    "optimizer_updates": 4046500,
+    "initial_lr": 0.1,
+    "optimizer": "SGD / Nesterov / momentum 0.9",
+    "milestones": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "gamma": 0.1,
+    "wall_interval_seconds": 920101.843196,
+    "clock_warning": "Server clock was not calibrated; container timestamps are not reliable calendar dates. Duration is the observed start/finish interval including setup/evaluation/saving.",
+    "container_status": "exited",
+    "exit_code": 0,
+    "oom_killed": false,
+    "image": "mobilefacenet:torch2.5.1-cu124",
+    "image_id": "sha256:ed5af2a5073542b8b56838d1efa74b2cd1d9cce0c337153b03dc646a6be0961d",
+    "python": "3.11.10",
+    "torch": "2.5.1+cu124",
+    "torchvision": "0.20.1+cu124",
+    "remote_git_commit": null,
+    "source_note": "Remote directory was a file copy, not a Git checkout. Six startup source hashes match end-of-run source; delivery differs only in line endings. The local repaired base before this training change was f982a1e03f263b0e8c3fca1674838d29c12e61cc.",
+    "source_hashes": {
+      "config.py": {
+        "remote_sha256": "7e2bbcc4f1a29a43a6cf49e73bd20d47d9189ca7db9ed0ced3dd32c20808e3d7",
+        "lf_normalized_sha256": "64decdf74b1388d6305fcbb870ced86c989fc954ec5a98b7b31ab01a536d7d7f"
+      },
+      "train.py": {
+        "remote_sha256": "8cb76595467ead502723cd6c74f4d26977cb715afae5ba8f8446941b000e2f47",
+        "lf_normalized_sha256": "1ce1c21c50297c0de7f9780eb68a9a47bd6b3d06f400c9eb17111d09ca891bf9"
+      },
+      "mobilefacenet.py": {
+        "remote_sha256": "950840d3f964f32c6ece2032fe77460ad6526b7fa617727766ae5a213b8c1441",
+        "lf_normalized_sha256": "ebd20a099ba6b4f3b32a4f927985dc5cb849e65705a4007ddc2f6bb936506e52"
+      },
+      "facenet_utils.py": {
+        "remote_sha256": "dcda11b4a91ed71f786c468e5ad68197737137b18a1ca7954c12bef3112b86c8",
+        "lf_normalized_sha256": "175505a7b5a48589cdb37481983fb8f056bd8c92dd35646aa0a8fdc0053b1fc3"
+      },
+      "pre_process.py": {
+        "remote_sha256": "f0ec93178b61143720d4d58fd38390a47de71b67a2e870f64d76332e47d12078",
+        "lf_normalized_sha256": "2c3c99da9e0d42db5638e476978a1b74892f51052754aaa1f8b247b2a068a1b7"
+      },
+      "lfw_eval.py": {
+        "remote_sha256": "c94fa51411b54edab34d96cd1bdb122204c0120f576b4144e00d74285a85b5af",
+        "lf_normalized_sha256": "91c75ee3647a108d3fb58aa9c89c2974c7978314188df47c5f244bbec03a09a3"
+      }
+    }
+  },
+  "training_evaluation": {
+    "dataset": "pre-aligned LFW 6000 pairs",
+    "protocol": "pre-aligned LFW 6000 pairs, threshold fitted and accuracy measured on the same pairs; not 10-fold CV",
+    "feature_fusion": "original + horizontal flip, then L2 normalize",
+    "best_epoch_index": 48,
+    "best_percent": 99.38333333333334,
+    "final_epoch_index": 49,
+    "final_percent": 99.38333333333334,
+    "standard_10_fold_verified": false,
+    "checkpoint_acc_field": "historical best, not necessarily the current epoch score"
+  },
+  "artifacts": {
+    "mobilefacenet.pt": {
+      "size_bytes": 4181078,
+      "sha256": "d58b6c934c91733c06b43b63d568b259305049ccb00df988a88f87bf5f1cff3e",
+      "source_checkpoint": "BEST_checkpoint.tar",
+      "source_epoch_index": 48
+    },
+    "mobilefacenet_scripted.pt": {
+      "size_bytes": 4237115,
+      "sha256": "0f395fafc7b24100b50af26298f0d0e185a49eca3b73a52af02ff662942248d2",
+      "source_checkpoint": "BEST_checkpoint.tar",
+      "source_epoch_index": 48
+    },
+    "mobilefacenet.onnx": {
+      "size_bytes": 3998054,
+      "sha256": "37d73031bc4a6ed0dfc280bde0adc4619c4ef56d45b6d7057168f0df43536fdf",
+      "source_checkpoint": "BEST_checkpoint.tar",
+      "source_epoch_index": 48
+    }
+  },
+  "checkpoints": {
+    "checkpoint.tar": {
+      "size": 103905805,
+      "sha256": "a38ca6976948785ee29f62a6821c3d03006500746bf7235ddf75985e408d72e3",
+      "mtime": "2026-11-03T11:52:20.524726+08:00"
+    },
+    "BEST_checkpoint.tar": {
+      "size": 103908140,
+      "sha256": "bc1c6193e29967931730cb0b1420e354ca9b2f88b5da3c08ac4067ab34aabc66",
+      "mtime": "2026-11-03T06:45:40.216697+08:00"
+    }
+  },
+  "training_log": {
+    "path": "logs/mobilefacenet-ms1mv3-b64-e50-20261023.log",
+    "size": 6332960,
+    "sha256": "d3b9025721a64c2aae60f5a7f2eb4832416379f67bfcbbcfcc30b15ae556bf9b"
+  },
+  "validation": {
+    "script": "validate_artifacts.py",
+    "reports": [
+      "validation-cpu.json",
+      "validation-gpu.json"
+    ],
+    "synthetic_cases_per_device": 8,
+    "seed": 20261110,
+    "onnx_checker": "passed",
+    "ort_provider": "CPUExecutionProvider",
+    "gpu": "NVIDIA T600 Laptop GPU",
+    "cpu_max_abs_diff": 6.198883056640625e-05,
+    "gpu_max_abs_diff": 5.6624412536621094e-05,
+    "rtol": 0.001,
+    "atol": 0.0001,
+    "independent_accuracy_verified": false,
+    "ort_cuda_verified": false,
+    "esp_quantization_and_deployment_verified": false
+  },
+  "usage": {
+    "restriction": "non-commercial research only",
+    "notice": "MODEL_USAGE.md",
+    "upstream_policy": "https://github.com/deepinsight/insightface#license",
+    "policy_checked": "2026-11-10",
+    "source_license_does_not_override_model_restrictions": true
+  },
+  "release": {
+    "tag": "mobilefacenet-ms1mv3-gtx1060-e50-20261110",
+    "url": "https://github.com/DenisZheng/MobileFaceNet/releases/tag/mobilefacenet-ms1mv3-gtx1060-e50-20261110",
+    "assets": [
+      "checkpoint.tar",
+      "BEST_checkpoint.tar",
+      "mobilefacenet-ms1mv3-b64-e50-20261023.log",
+      "training-evidence.tar.gz",
+      "manifest.json",
+      "MODEL_USAGE.md",
+      "SHA256SUMS"
+    ]
+  }
+}
