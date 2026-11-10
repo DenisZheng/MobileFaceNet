@@ -150,6 +150,19 @@
     "ort_cuda_verified": false,
     "esp_quantization_and_deployment_verified": false
   },
+  "standard_verification_cv": {
+    "date_local": "2026-11-10",
+    "status": "completed",
+    "report": "../evaluation/20261110-summary.json",
+    "report_sha256": "f48cb2719f03976ff9ed56766537f436fd076f7a8fb6c2dfbd715c805653176b",
+    "model_epoch_indices": [48, 49],
+    "datasets": ["lfw", "cfp_fp", "agedb_30"],
+    "folds": 10,
+    "threshold_fit": "other nine folds only",
+    "feature_modes": ["single", "flip"],
+    "strict_unseen_test_verified": false,
+    "note": "LFW was used for checkpoint selection; training/test identity and image overlap remains unaudited. This post-release evaluation record does not modify the earlier published Release snapshot."
+  },
   "usage": {
     "restriction": "non-commercial research only",
     "notice": "MODEL_USAGE.md",

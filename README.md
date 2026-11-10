@@ -20,7 +20,8 @@
 - GTX 1060, FP32, batch 64, 50 epochs, 4,046,500 optimizer steps; normal exit code 0.
 - Best and final training-time LFW: **99.3833%**. This uses 6,000 pre-aligned pairs, original/flip feature fusion, and a threshold fitted on the same pairs; **not standard LFW 10-fold cross-validation** and not directly comparable to the upstream table below.
 - ONNX checker and eight-input PyTorch/TorchScript/ONNX numerical checks passed on CPU and T600 GPU. ONNX Runtime was tested with its **CPU** provider, not CUDA.
-- Standard independent evaluation and ESP-PPQ/ESP-DL deployment acceptance remain pending.
+- Standard 10-fold verification is complete on LFW / CFP-FP / AgeDB-30. Best-checkpoint flip-fusion means: **99.3667% / 92.8000% / 94.2333%**; single-image means: **99.1500% / 92.6286% / 93.9667%**. See [full evaluation](EVALUATION.md) for both checkpoints, fold standard deviations and protocol.
+- LFW was used for checkpoint selection, so this is not a fresh blind test. Training/test identity overlap, target-camera acceptance, ONNX real-data accuracy and ESP-PPQ/ESP-DL deployment acceptance remain pending.
 
 # MobileFaceNets
 

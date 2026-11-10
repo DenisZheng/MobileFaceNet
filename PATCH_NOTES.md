@@ -32,7 +32,7 @@
 
 ## 验证结果（CPU，`smoke_test.py`）
 
-以下为既有工程验证记录。2026-10-21 文档核查发现，接手记录和训练文档对历史 torch 版本的记载不一致，原始命令输出尚未补齐，因此统一标为**历史 torch 精确版本待核实**。这组结果不构成已验证的版本锁；补证时记录代码 commit、Python/torch/torchvision/ONNX 版本、命令和退出码。训练流程引用本节；下方历史 CPU 结果不代表本次 GPU 训练。2026-11-10 已补齐 GTX1060 / MS1MV3 完整 50 轮、最终与最佳 checkpoint、ONNX checker 和 CPU / T600 GPU 数值对照记录，见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)。标准独立复评与 ESP 部署仍待执行。
+以下为既有工程验证记录。2026-10-21 文档核查发现，接手记录和训练文档对历史 torch 版本的记载不一致，原始命令输出尚未补齐，因此统一标为**历史 torch 精确版本待核实**。这组结果不构成已验证的版本锁；补证时记录代码 commit、Python/torch/torchvision/ONNX 版本、命令和退出码。训练流程引用本节；下方历史 CPU 结果不代表本次 GPU 训练。2026-11-10 已补齐 GTX1060 / MS1MV3 完整 50 轮、最终与最佳 checkpoint、ONNX checker 和 CPU / T600 GPU 数值对照记录，见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)。后续标准LFW / CFP-FP / AgeDB-30十折复评见 [EVALUATION.md](EVALUATION.md)；未见目标场景独立验收与ESP部署仍待执行。
 
 - 核心模块全部可 import，且 import 不再触发检测器实例化
 - 前向：[2,3,112,112] → [2,128]；参数量 **999,936**（与论文 0.99M 一致）

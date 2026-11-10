@@ -18,7 +18,7 @@
 
 GTX 1060 / MS1MV3 主线已正常完成 **50 epoch / 4,046,500 次更新**，batch64、FP32、4 workers，退出码 0。最佳与最终训练期 LFW 均为 **99.3833%**；当前是预对齐 6,000 对上的同样本选阈值评估，**不是标准 10 折复评**。
 
-推理模型、校验值和输入契约见 [weights/README.md](weights/README.md)，完整记录见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)。ONNX checker 与 CPU / T600 GPU 数值对照通过；独立精度、ESP-PPQ 和 ESP-DL 验收仍待执行。MS1MV3 训练模型仅限非商业研究，见 [MODEL_USAGE.md](weights/MODEL_USAGE.md)。
+推理模型、校验值和输入契约见 [weights/README.md](weights/README.md)，完整记录见 [实机记录](20261023-GTX1060-MS1MV3实机记录.md)。ONNX checker 与 CPU / T600 GPU 数值对照通过；标准 LFW / CFP-FP / AgeDB-30 十折复评也已完成，见 [EVALUATION.md](EVALUATION.md)。LFW曾参与选模，未见目标场景独立验收、ONNX真实数据精度、ESP-PPQ和ESP-DL仍待执行。MS1MV3 训练模型仅限非商业研究，见 [MODEL_USAGE.md](weights/MODEL_USAGE.md)。
 
 后续 faces_emore / RTX 4080 下载、环境和启动命令是保留的参考方案，不是本次执行记录；不要在已有 MS1MV3 配置上交叉执行。
 

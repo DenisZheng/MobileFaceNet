@@ -29,11 +29,12 @@
 ## 精度与验证边界
 
 - 训练：MS1MV3，5,179,510 张、93,431 类；batch 64、FP32、4 workers、50 轮。
-- 最佳与最后一轮训练期 LFW 均为 **99.3833%**（6,000 对）。当前评估在同一批样本上选择阈值并计算准确率，**不是标准 10 折交叉验证**。
+- 最佳与最后一轮训练期 LFW 均为 **99.3833%**（6,000 对）。训练期在同一批样本上选择阈值并计算准确率，**不是标准 10 折交叉验证**。
+- 标准十折复评已完成：最佳模型的 LFW / CFP-FP / AgeDB-30 翻转融合均值为 **99.3667% / 92.8000% / 94.2333%**，单图均值为 **99.1500% / 92.6286% / 93.9667%**；最终模型结果和标准差见 [完整报告](../EVALUATION.md)。这次未替换权重；LFW 曾参与选模，不能称全新独立盲测。
 - ONNX full checker 通过；固定输入/输出、算子和模型 SHA-256 已检查。
 - CPU PyTorch / ORT 最大绝对差约 `6.20e-5`；T600 GPU PyTorch / ORT 最大绝对差约 `5.66e-5`。均为八组模拟归一化输入，`rtol=1e-3, atol=1e-4`；这验证转换一致性，不验证识别精度。
 - PyTorch / TorchScript 在上述 CPU、GPU 检查中输出一致。
-- **ONNX Runtime 使用 CPUExecutionProvider**。未验证 ORT CUDA provider、标准 LFW 独立复评、CFP-FP、AgeDB-30、ESP-PPQ 量化或 ESP-DL 上板。
+- **ONNX Runtime 使用 CPUExecutionProvider**。标准十折使用 PyTorch，不代表 ORT/量化精度已复核。未验证 ORT CUDA provider、ONNX 真实数据精度、目标场景留出测试、ESP-PPQ 量化或 ESP-DL 上板。
 
 ## 使用与重验
 
@@ -64,4 +65,4 @@ model.load_state_dict(torch.load('weights/mobilefacenet.pt',
 
 ## English
 
-These are this fork's own 128-d backbone inference artifacts, derived from the best checkpoint of the completed GTX 1060 / MS1MV3 run. Usage is restricted to non-commercial research; see `MODEL_USAGE.md`. The input is aligned RGB FP32 `[1,3,112,112]`, normalized by `(pixel - 127.5) / 127.5`. The `[1,128]` output is not L2-normalized. The training-time LFW result uses flip fusion and an in-sample threshold, not standard 10-fold validation. Numerical validation used CPU ONNX Runtime and both CPU/GPU PyTorch; deployment and independent accuracy acceptance remain pending.
+These are this fork's own 128-d backbone inference artifacts, derived from the best checkpoint of the completed GTX 1060 / MS1MV3 run. Usage is restricted to non-commercial research; see `MODEL_USAGE.md`. The input is aligned RGB FP32 `[1,3,112,112]`, normalized by `(pixel - 127.5) / 127.5`. The `[1,128]` output is not L2-normalized. The training-time LFW result uses flip fusion and an in-sample threshold, not standard 10-fold validation. Numerical validation used CPU ONNX Runtime and both CPU/GPU PyTorch. Standard 10-fold PyTorch verification on LFW, CFP-FP and AgeDB-30 is documented in [EVALUATION.md](../EVALUATION.md); LFW was used for checkpoint selection, so it is not a fresh blind test. Deployment and fresh target-scenario acceptance remain pending.
