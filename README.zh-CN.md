@@ -16,6 +16,14 @@
 - ONNX checker、CPU/T600 上 PyTorch–TorchScript–ONNX 数值对照通过。ONNX Runtime 实测为 **CPUExecutionProvider**，不是 CUDA provider。
 - ONNX真实数据精度、全新目标摄像头场景验收、ESP-PPQ量化与ESP-DL部署**尚未验证**。ESP部署是目标，不是已完成结论。
 
+## 实验分支：Training V2.2
+
+独立的 [`training-v2.2-quant-health` 分支](https://github.com/DenisZheng/MobileFaceNet/tree/training-v2.2-quant-health) 增加了训练与诊断流程，用于研究 `conv2 → gdconv` 附近的低信号通道及其对 INT8 量化的影响。
+
+分支包含可配置的 LR / BN / Bias Weight Decay、可选 Warmup、全量数据集确定性 Probe 采样、通道与激活健康度报告，以及基于 BN 折叠权重估算的 PoT INT8 量化风险报告。
+
+**当前状态：** 这是独立的实验诊断分支，不替代已经完成的 V1 训练及其发布权重。V2.2 手册定义了 A/B/C/D 对照实验，优化器参数仍是待验证候选方案，不能直接视为效果提升。V1 的验证成绩也不能归到 V2.2 名下；估算的量化网格不能代替 ESP-PPQ 实际量化 scale。实验范围、命令和结果解释见 [TRAINING_V2.md](https://github.com/DenisZheng/MobileFaceNet/blob/training-v2.2-quant-health/TRAINING_V2.md)。
+
 ## 本项目实测精度
 
 标准十折准确率，数值为**均值 ± 折间标准差**，单位为百分数（`ddof=0`）。每个留出折的阈值只用另外九折选择。这是 PyTorch 实测结果，不是 ONNX 或 ESP 设备实测结果。
