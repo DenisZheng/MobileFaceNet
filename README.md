@@ -16,6 +16,14 @@ The completed run used GTX 1060 6GB, MS1MV3, FP32, batch64 and 50 epochs. This R
 - ONNX checker and CPU/T600 PyTorch–TorchScript–ONNX numerical checks passed. ONNX Runtime used **CPUExecutionProvider**, not CUDA.
 - Real-data ONNX accuracy, fresh target-camera acceptance, ESP-PPQ quantization and ESP-DL deployment remain **unverified**. ESP deployment is a target, not a completed result.
 
+## Experimental Training V2.2 branch
+
+The separate [`training-v2.2-quant-health` branch](https://github.com/DenisZheng/MobileFaceNet/tree/training-v2.2-quant-health) adds an experimental training and diagnostic path for investigating low-signal channels around `conv2 -> gdconv` and their effect on INT8 quantization.
+
+It includes configurable LR / BN / bias weight decay, optional warmup, deterministic full-dataset probe selection, channel and activation health reports, and an estimated PoT INT8 quantization-risk report based on BN-folded weights.
+
+**Status:** this branch is an experimental diagnostic path, not a replacement for the completed V1 training run or its released weights. The V2.2 guide defines controlled A/B/C/D experiments; its optimizer settings are candidates, not proven improvements. Do not attribute V1 verification scores to V2.2, and do not treat the estimated quantization grid as the actual ESP-PPQ scale. See [TRAINING_V2.md](https://github.com/DenisZheng/MobileFaceNet/blob/training-v2.2-quant-health/TRAINING_V2.md) for scope, commands and interpretation.
+
 ## Performance of this fork
 
 Standard 10-fold accuracy, **mean ± fold standard deviation**, in percent (`ddof=0`). Each fold's threshold is chosen using only the other nine folds. These are PyTorch results, not measured ONNX or ESP results.
